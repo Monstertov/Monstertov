@@ -60,8 +60,7 @@ Always trying to understand and keep learning. I dip my brain into a little bit 
 </p>
 <p align="center">
   <a href="https://github.com/Monstertov/msp-voice-portal" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/MSP%20Voice%20Portal-0071BC?logo=mic&amp;logoSource=feather&amp;logoColor=white" alt="MSP Voice Portal" /></a>
-  <a href="https://github.com/Monstertov/Python-Quick-Colorpicker" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Python%20CLI%20Color%20Picker-007ACC?logo=terminal&amp;logoSource=feather&amp;logoColor=white" alt="Python CLI Color Picker" /></a>
-  <img src="https://custom-icon-badges.demolab.com/badge/Private%20Android%20App-A4C639?logo=android&amp;logoColor=white" alt="Private Android App" />
+  <a href="https://tov.monster/dental-care-malware" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Healthcare%20Cybersecurity%20Disclosure-C62828?logo=shield-lock&amp;logoColor=white" alt="Healthcare Cybersecurity Disclosure" /></a>
   <img src="https://custom-icon-badges.demolab.com/badge/Band%20Managing%20Webapp-6441A5?logo=music&amp;logoSource=feather&amp;logoColor=white" alt="Band Managing Webapp" />
 </p>
 
