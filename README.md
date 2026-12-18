@@ -1,26 +1,45 @@
 <p align="center">
-  <a href="https://tov.monster/" target="_blank"><img src="img/high-nobg.gif" alt="Monstertov logo" /></a>
-</p>
-
-<h2 align="center">README.md</h2>
-
-Always trying to understand and keep learning. I dip my brain into a little bit of everything to get a better understanding of how everything works around me. System administrator by day and do whatever by night.
-
-**Favorite programming language:** Visual Basic. It was the first thing I touched, and it broke my first computer.
-
-**Interests:** Spaceflight, Geopolitics, Gaming and Computer Science.
-
-<p align="center">
-  <a href="https://z-cert.nl/kwetsbaarheid-melden/hall-of-fame" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Z--CERT-Hall%20of%20Fame-0071BC?style=for-the-badge&amp;logo=award&amp;logoSource=feather&amp;logoColor=white&amp;labelColor=05080D" alt="Z-CERT Hall of Fame" /></a>
+  <a href="https://tov.monster/"><img src="img/high-nobg.gif" width="200" alt="Monstertov animated network M" /></a>
 </p>
 
 <p align="center">
-  <a href="https://ko-fi.com/monstertov" target="_blank"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Buy Me a Coffee at ko-fi.com/monstertov" /></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/tagline-dark.svg" />
+    <img src="img/tagline-light.svg" width="760" alt="KEEP IT RUNNING. TAKE IT APART." />
+  </picture>
 </p>
 
-<h2 align="center">Technology stack</h2>
+System administrator by day. The night shift is unsupervised. I take things apart to see how they work. Sometimes I find something that should not be there.
 
-<p align="center">
+**First language:** Visual Basic. It broke my first computer. Still my favorite.  
+**Off the clock:** spaceflight, geopolitics, gaming and computer science.
+
+## `inspect`
+
+- [`monstertov@z-cert-hall-of-fame`](https://tov.monster/z-cert-hall-of-fame)  
+  Listed in the [Z-CERT Hall of Fame](https://z-cert.nl/kwetsbaarheid-melden/hall-of-fame), the CERT for Dutch healthcare.
+- [`monstertov@dental-care-malware`](https://tov.monster/dental-care-malware)  
+  Signed CBCT dental viewer, one swapped `glew32.dll`: RDP brute-forcer, SOCKS5 proxy, hidden Monero miner. C2 read from Ethereum and Polygon.
+- [`monstertov@php2shell`](https://tov.monster/php2shell)  
+  Lab research: ten exploit chains across eight production-like profiles.  
+  `CVE-2026-109618` `CVE-2026-109619`
+- [`monstertov@php-session-confusion`](https://tov.monster/php-session-confusion)  
+  PHP session serializer confusion. Lab reproduction where upload-progress data reaches an application gadget.  
+  `CVE-2026-115560`
+
+## `build`
+
+- [**MSP Voice Portal**](https://github.com/Monstertov/msp-voice-portal) / `PHP`  
+  A web app for MSPs to collect audio recordings and text submissions from customers.
+- [**DiskMon-Mail**](https://github.com/Monstertov/diskmon-mail) / `Rust`  
+  Cross-platform disk space monitoring with email alerts below a threshold and optional disk health checks.
+- **Band Managing Webapp** / `private`
+
+## `inventory`
+
+`platforms`
+
+<p align="left">
   <a href="https://www.debian.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Debian-A81D33?logo=debian&amp;logoColor=white" alt="Debian" /></a>
   <a href="https://ubuntu.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Ubuntu-E95420?logo=ubuntu&amp;logoColor=white" alt="Ubuntu" /></a>
   <a href="https://archlinux.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Arch%20Linux-1793D1?logo=arch-linux&amp;logoColor=white" alt="Arch Linux" /></a>
@@ -28,9 +47,13 @@ Always trying to understand and keep learning. I dip my brain into a little bit 
   <a href="https://www.android.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Android-A4C639?logo=android&amp;logoColor=white" alt="Android" /></a>
   <a href="https://www.microsoft.com/en-us/windows-server" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Windows%20Server-0078D6?logo=microsoft&amp;logoColor=white" alt="Windows Server" /></a>
   <a href="https://azure.microsoft.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Microsoft%20Azure-0089D6?logo=msazure&amp;logoColor=white" alt="Microsoft Azure" /></a>
-  <br><br>
   <a href="https://www.docker.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Docker-2496ED?logo=docker&amp;logoColor=white" alt="Docker" /></a>
   <a href="https://www.mysql.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/MySQL-4479A1?logo=mysql&amp;logoColor=white" alt="MySQL" /></a>
+</p>
+
+`languages`
+
+<p align="left">
   <a href="https://isocpp.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/C%2B%2B-00599C?logo=cpp&amp;logoColor=white" alt="C++" /></a>
   <a href="https://www.rust-lang.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Rust-000000?logo=rust&amp;logoColor=white" alt="Rust" /></a>
   <a href="https://www.python.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Python-3776AB?logo=python&amp;logoColor=white" alt="Python" /></a>
@@ -43,34 +66,27 @@ Always trying to understand and keep learning. I dip my brain into a little bit 
   <a href="https://jquery.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/jQuery-0769AD?logo=jquery&amp;logoColor=white" alt="jQuery" /></a>
   <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/CSS-1572B6?logo=css3&amp;logoColor=white" alt="CSS" /></a>
   <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/HTML-E34F26?logo=html5&amp;logoColor=white" alt="HTML" /></a>
-  <br><br>
+</p>
+
+`network / ops`
+
+<p align="left">
   <a href="https://git-scm.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Git-F05032?logo=git&amp;logoColor=white" alt="Git" /></a>
   <a href="https://www.3cx.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/3CX-0091C9?logo=phone&amp;logoSource=feather&amp;logoColor=white" alt="3CX" /></a>
   <a href="https://www.exim.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Exim-007ACC?logo=mail&amp;logoSource=feather&amp;logoColor=white" alt="Exim" /></a>
   <a href="https://www.wireshark.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Wireshark-1679A7?logo=wireshark&amp;logoColor=white" alt="Wireshark" /></a>
   <a href="https://nmap.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Nmap-00407A?logo=nmap&amp;logoColor=white" alt="Nmap" /></a>
   <a href="https://www.torproject.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Tor-7E4798?logo=torproject&amp;logoColor=white" alt="Tor" /></a>
-  <br><br>
+</p>
+
+`hardware`
+
+<p align="left">
   <a href="https://www.arduino.cc/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Arduino-00969C?logo=arduino&amp;logoColor=white" alt="Arduino" /></a>
   <a href="https://www.raspberrypi.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Raspberry%20Pi-C51A4A?logo=raspberrypi&amp;logoColor=white" alt="Raspberry Pi" /></a>
   <a href="https://www.hpe.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/HPE-00B388?logo=hp&amp;logoColor=white" alt="HPE" /></a>
 </p>
 
-<h2 align="center">What I'm working on</h2>
-
 <p align="center">
-  <a href="https://github.com/Monstertov/msp-voice-portal" target="_blank"><img src="https://stats.tov.monster/api/pin/?username=Monstertov&repo=msp-voice-portal&theme=transparent&title_color=0071bc&icon_color=0071bc&disable_animations=true" alt="MSP Voice Portal" /></a>
-  <a href="https://github.com/Monstertov/diskmon-mail" target="_blank"><img src="https://stats.tov.monster/api/pin/?username=Monstertov&repo=diskmon-mail&theme=transparent&title_color=0071bc&icon_color=0071bc&disable_animations=true" alt="DiskMon-Mail" /></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Monstertov/msp-voice-portal" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/MSP%20Voice%20Portal-0071BC?logo=mic&amp;logoSource=feather&amp;logoColor=white" alt="MSP Voice Portal" /></a>
-  <a href="https://tov.monster/dental-care-malware" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Healthcare%20Cybersecurity%20Disclosure-C62828?logo=shield-lock&amp;logoColor=white" alt="Healthcare Cybersecurity Disclosure" /></a>
-  <img src="https://custom-icon-badges.demolab.com/badge/Band%20Managing%20Webapp-6441A5?logo=music&amp;logoSource=feather&amp;logoColor=white" alt="Band Managing Webapp" />
-</p>
-
-<h2 align="center">My stats</h2>
-
-<p align="center">
-  <img width="49%" src="https://stats.tov.monster/api/top-langs/?username=monstertov&langs_count=16&theme=transparent&title_color=0071bc&disable_animations=true&size_weight=0.1&count_weight=0.5&layout=compact&card_width=400&hide=Cython" alt="Top languages" />
-  <img width="49%" src="https://stats.tov.monster/api?username=monstertov&include_all_commits=true&hide_rank=true&show=prs_merged&card_width=400&line_height=35&show_icons=true&theme=transparent&title_color=0071bc&icon_color=0071bc&disable_animations=true" alt="GitHub stats" />
+  <a href="https://tov.monster/">tov.monster</a> / <a href="https://ko-fi.com/monstertov">Ko-fi</a>
 </p>
