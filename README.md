@@ -11,6 +11,10 @@ Always trying to understand and keep learning. I dip my brain into a little bit 
 **Interests:** Spaceflight, Geopolitics, Gaming and Computer Science.
 
 <p align="center">
+  <a href="https://z-cert.nl/kwetsbaarheid-melden/hall-of-fame" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Z--CERT-Hall%20of%20Fame-0071BC?style=for-the-badge&amp;logo=award&amp;logoSource=feather&amp;logoColor=white&amp;labelColor=05080D" alt="Z-CERT Hall of Fame" /></a>
+</p>
+
+<p align="center">
   <a href="https://ko-fi.com/monstertov" target="_blank"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Buy Me a Coffee at ko-fi.com/monstertov" /></a>
 </p>
 
