@@ -1,0 +1,40 @@
+# Monstertov - https://tov.monster/
+name: languages
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: languages
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: render language stats
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # push the refreshed images
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Render profile images
+        run: python3 .github/scripts/render.py
+
+      - name: Commit changed images
+        run: |
+          if [ -z "$(git status --porcelain -- img)" ]; then
+            echo "images unchanged"
+            exit 0
+          fi
+          git config user.name "Monstertov"
+          git config user.email "9341297+Monstertov@users.noreply.github.com"
+          git add -- img
+          git commit -m "chore(stats): Refresh language stats"
+          git push

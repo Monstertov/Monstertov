@@ -14,7 +14,7 @@ System administrator by day. The night shift is unsupervised. I take things apar
 **First language:** Visual Basic. It broke my first computer. Still my favorite.  
 **Off the clock:** spaceflight, geopolitics, gaming and computer science.
 
-## `inspect`
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="img/head-inspect-dark.svg" /><img src="img/head-inspect-light.svg" height="36" alt="inspect" /></picture></h3>
 
 - [`monstertov@z-cert-hall-of-fame`](https://tov.monster/z-cert-hall-of-fame)  
   Listed in the [Z-CERT Hall of Fame](https://z-cert.nl/kwetsbaarheid-melden/hall-of-fame), the CERT for Dutch healthcare.
@@ -27,7 +27,7 @@ System administrator by day. The night shift is unsupervised. I take things apar
   PHP session serializer confusion. Lab reproduction where upload-progress data reaches an application gadget.  
   `CVE-2026-115560`
 
-## `build`
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="img/head-build-dark.svg" /><img src="img/head-build-light.svg" height="36" alt="build" /></picture></h3>
 
 - [**MSP Voice Portal**](https://github.com/Monstertov/msp-voice-portal) / `PHP`  
   A web app for MSPs to collect audio recordings and text submissions from customers.
@@ -35,9 +35,9 @@ System administrator by day. The night shift is unsupervised. I take things apar
   Cross-platform disk space monitoring with email alerts below a threshold and optional disk health checks.
 - **Band Managing Webapp** / `private`
 
-## `inventory`
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="img/head-inventory-dark.svg" /><img src="img/head-inventory-light.svg" height="36" alt="inventory" /></picture></h3>
 
-`platforms`
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="img/label-platforms-dark.svg" /><img src="img/label-platforms-light.svg" height="22" alt="platforms" /></picture></p>
 
 <p align="left">
   <a href="https://www.debian.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Debian-A81D33?logo=debian&amp;logoColor=white" alt="Debian" /></a>
@@ -51,7 +51,10 @@ System administrator by day. The night shift is unsupervised. I take things apar
   <a href="https://www.mysql.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/MySQL-4479A1?logo=mysql&amp;logoColor=white" alt="MySQL" /></a>
 </p>
 
-`languages`
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="img/label-languages-dark.svg" /><img src="img/label-languages-light.svg" height="22" alt="languages" /></picture></p>
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="img/langs-1-dark.svg" /><img src="img/langs-1-light.svg" alt="Top languages, part 1" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/langs-2-dark.svg" /><img src="img/langs-2-light.svg" alt="Top languages, part 2" /></picture></p>
 
 <p align="left">
   <a href="https://isocpp.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/C%2B%2B-00599C?logo=cpp&amp;logoColor=white" alt="C++" /></a>
@@ -68,7 +71,7 @@ System administrator by day. The night shift is unsupervised. I take things apar
   <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/HTML-E34F26?logo=html5&amp;logoColor=white" alt="HTML" /></a>
 </p>
 
-`network / ops`
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="img/label-network-ops-dark.svg" /><img src="img/label-network-ops-light.svg" height="22" alt="network / ops" /></picture></p>
 
 <p align="left">
   <a href="https://git-scm.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Git-F05032?logo=git&amp;logoColor=white" alt="Git" /></a>
@@ -79,7 +82,7 @@ System administrator by day. The night shift is unsupervised. I take things apar
   <a href="https://www.torproject.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Tor-7E4798?logo=torproject&amp;logoColor=white" alt="Tor" /></a>
 </p>
 
-`hardware`
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="img/label-hardware-dark.svg" /><img src="img/label-hardware-light.svg" height="22" alt="hardware" /></picture></p>
 
 <p align="left">
   <a href="https://www.arduino.cc/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Arduino-00969C?logo=arduino&amp;logoColor=white" alt="Arduino" /></a>
