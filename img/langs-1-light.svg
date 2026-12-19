@@ -1,24 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="162" viewBox="0 0 380 162" role="img" aria-labelledby="title">
-<title id="title">Python 16.5%, JavaScript 12.2%, Shell 11.7%, CSS 10.3%, PHP 9.8%, PowerShell 7.2%, HTML 6.9%</title>
-<text x="0" y="14" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">Python</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="138" viewBox="0 0 380 138" role="img" aria-labelledby="title">
+<title id="title">JavaScript 14.4%, CSS 12.7%, PowerShell 11.8%, HTML 9.9%, Python 9.1%, Shell 8.9%</title>
+<text x="0" y="14" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">JavaScript</text>
 <path d="M140 6H297A3 3 0 0 1 297 12H140Z" fill="#0071bc"/>
-<text x="308" y="14" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">16.5%</text>
-<text x="0" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">JavaScript</text>
-<path d="M140 30H256A3 3 0 0 1 256 36H140Z" fill="#0071bc"/>
-<text x="267" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">12.2%</text>
-<text x="0" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">Shell</text>
-<path d="M140 54H251A3 3 0 0 1 251 60H140Z" fill="#0071bc"/>
-<text x="262" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">11.7%</text>
-<text x="0" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">CSS</text>
-<path d="M140 78H237A3 3 0 0 1 237 84H140Z" fill="#0071bc"/>
-<text x="248" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">10.3%</text>
-<text x="0" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">PHP</text>
-<path d="M140 102H232A3 3 0 0 1 232 108H140Z" fill="#0071bc"/>
-<text x="243" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">9.8%</text>
-<text x="0" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">PowerShell</text>
-<path d="M140 126H207A3 3 0 0 1 207 132H140Z" fill="#0071bc"/>
-<text x="218" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">7.2%</text>
-<text x="0" y="158" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">HTML</text>
-<path d="M140 150H204A3 3 0 0 1 204 156H140Z" fill="#0071bc"/>
-<text x="215" y="158" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">6.9%</text>
+<text x="308" y="14" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">14.4%</text>
+<text x="0" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">CSS</text>
+<path d="M140 30H278A3 3 0 0 1 278 36H140Z" fill="#0071bc"/>
+<text x="289" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">12.7%</text>
+<text x="0" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">PowerShell</text>
+<path d="M140 54H268A3 3 0 0 1 268 60H140Z" fill="#0071bc"/>
+<text x="279" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">11.8%</text>
+<text x="0" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">HTML</text>
+<path d="M140 78H247A3 3 0 0 1 247 84H140Z" fill="#0071bc"/>
+<text x="258" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">9.9%</text>
+<text x="0" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">Python</text>
+<path d="M140 102H238A3 3 0 0 1 238 108H140Z" fill="#0071bc"/>
+<text x="249" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">9.1%</text>
+<text x="0" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#162838">Shell</text>
+<path d="M140 126H236A3 3 0 0 1 236 132H140Z" fill="#0071bc"/>
+<text x="247" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#5a7189">8.9%</text>
 </svg>
