@@ -1,18 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="114" viewBox="0 0 380 114" role="img" aria-labelledby="title">
-<title id="title">C++ 8.1%, PHP 7.2%, Rust 6.9%, Lua 5.7%, QML 5.3%</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="162" viewBox="0 0 380 162" role="img" aria-labelledby="title">
+<title id="title">C++ 5.7%, Visual Basic .NET 4.9%, Go 3.8%, Kotlin 3.3%, C# 3.2%, Rust 2.2%, Dockerfile 2.2%</title>
 <text x="0" y="14" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">C++</text>
-<path d="M140 6H227A3 3 0 0 1 227 12H140Z" fill="#0071bc"/>
-<text x="238" y="14" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">8.1%</text>
-<text x="0" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">PHP</text>
-<path d="M140 30H217A3 3 0 0 1 217 36H140Z" fill="#0071bc"/>
-<text x="228" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">7.2%</text>
-<text x="0" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">Rust</text>
-<path d="M140 54H214A3 3 0 0 1 214 60H140Z" fill="#0071bc"/>
-<text x="225" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">6.9%</text>
-<text x="0" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">Lua</text>
-<path d="M140 78H200A3 3 0 0 1 200 84H140Z" fill="#0071bc"/>
-<text x="211" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">5.7%</text>
-<text x="0" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">QML</text>
-<path d="M140 102H196A3 3 0 0 1 196 108H140Z" fill="#0071bc"/>
-<text x="207" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">5.3%</text>
+<path d="M140 6H193A3 3 0 0 1 193 12H140Z" fill="#0071bc"/>
+<text x="204" y="14" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">5.7%</text>
+<text x="0" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">Visual Basic .NET</text>
+<path d="M140 30H184A3 3 0 0 1 184 36H140Z" fill="#0071bc"/>
+<text x="195" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">4.9%</text>
+<text x="0" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">Go</text>
+<path d="M140 54H174A3 3 0 0 1 174 60H140Z" fill="#0071bc"/>
+<text x="185" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">3.8%</text>
+<text x="0" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">Kotlin</text>
+<path d="M140 78H169A3 3 0 0 1 169 84H140Z" fill="#0071bc"/>
+<text x="180" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">3.3%</text>
+<text x="0" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">C#</text>
+<path d="M140 102H168A3 3 0 0 1 168 108H140Z" fill="#0071bc"/>
+<text x="179" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">3.2%</text>
+<text x="0" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">Rust</text>
+<path d="M140 126H159A3 3 0 0 1 159 132H140Z" fill="#0071bc"/>
+<text x="170" y="134" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">2.2%</text>
+<text x="0" y="158" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#cfe6ff">Dockerfile</text>
+<path d="M140 150H158A3 3 0 0 1 158 156H140Z" fill="#0071bc"/>
+<text x="169" y="158" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" fill="#7d96ae">2.2%</text>
 </svg>
