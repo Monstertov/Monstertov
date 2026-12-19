@@ -25,6 +25,8 @@ jobs:
           persist-credentials: true
 
       - name: Render profile images
+        env:
+          LANGS_TOKEN: ${{ secrets.LANGS_TOKEN }}
         run: python3 .github/scripts/render.py
 
       - name: Commit changed images

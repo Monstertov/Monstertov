@@ -1,35 +1,45 @@
 #!/usr/bin/env python3
 # Monstertov - https://tov.monster/
-import html
 import json
 import os
 import re
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 HERE = Path(__file__).resolve().parent
 IMG = Path(os.environ.get("PROFILE_IMG_DIR", HERE.parent.parent / "img"))
-LANGS_URL = os.environ.get(
-    "LANGS_URL",
-    "https://stats.tov.monster/api/top-langs/?username=monstertov&langs_count=14"
-    "&size_weight=0.1&count_weight=0.5&layout=compact&hide=Cython&disable_animations=true",
-)
+API = "https://api.github.com"
+SIZE_WEIGHT = 0.1
+COUNT_WEIGHT = 0.5
+LANGS_PER_REPO = 10
+LANGS_COUNT = 14
+HIDE = {"cython"}
 
 FONT = json.loads((HERE / "iosevka.json").read_text(encoding="utf-8"))
-ADVANCE = FONT["advance"] / FONT["unitsPerEm"]
 BLUE = "#0071bc"
 THEMES = {
     "dark": {"text": "#cfe6ff", "muted": "#7d96ae"},
     "light": {"text": "#162838", "muted": "#5a7189"},
 }
-HEADINGS = ["inspect", "build", "inventory"]
+TAGLINE = "Keep it running. Take it apart."
+HEADINGS = ["inspect", "build", "inventory", "usage"]
 LABELS = ["platforms", "languages", "network / ops", "hardware"]
 
 
-def glyph_id(ch):
-    return "g%02x" % ord(ch)
+def cut(name):
+    return FONT["cuts"][name]
+
+
+def advance(name):
+    return cut(name)["advance"] / FONT["unitsPerEm"]
+
+
+def text_width(s, size, font="text"):
+    return len(s) * advance(font) * size
 
 
 class Svg:
@@ -37,18 +47,22 @@ class Svg:
         self.width = width
         self.height = height
         self.title = title
-        self.used = set()
+        self.used = {}
         self.body = []
 
-    def text(self, s, x, baseline, size, fill, upper=False):
-        if upper:
-            s = s.upper()
+    def text(self, s, x, baseline, size, fill, font="text"):
+        glyphs = cut(font)["glyphs"]
+        step = cut(font)["advance"]
+        prefix = font[0]
         uses = []
         for i, ch in enumerate(s):
             if ch == " ":
                 continue
-            self.used.add(ch)
-            uses.append('<use href="#%s" x="%d"/>' % (glyph_id(ch), i * FONT["advance"]))
+            if ch not in glyphs:
+                raise ValueError("no glyph for %r in the %s cut" % (ch, font))
+            gid = "%s%02x" % (prefix, ord(ch))
+            self.used[gid] = glyphs[ch]
+            uses.append('<use href="#%s" x="%d"/>' % (gid, i * step))
         scale = size / FONT["unitsPerEm"]
         self.body.append(
             '<g fill="%s" transform="translate(%s %s) scale(%s)">%s</g>'
@@ -59,9 +73,7 @@ class Svg:
         self.body.append(element)
 
     def render(self):
-        defs = "".join(
-            '<path id="%s" d="%s"/>' % (glyph_id(ch), FONT["glyphs"][ch]) for ch in sorted(self.used)
-        )
+        defs = "".join('<path id="%s" d="%s"/>' % (gid, d) for gid, d in sorted(self.used.items()))
         return (
             '<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s" viewBox="0 0 %s %s" '
             'role="img" aria-labelledby="title">\n<title id="title">%s</title>\n<defs>%s</defs>\n%s\n</svg>\n'
@@ -74,18 +86,26 @@ def num(v):
     return ("%.3f" % v).rstrip("0").rstrip(".")
 
 
-def text_width(s, size):
-    return len(s) * ADVANCE * size
-
-
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+def tagline(theme):
+    size = 34
+    width = 760
+    text = TAGLINE.upper()
+    svg = Svg(width, 64, TAGLINE)
+    svg.text(text, (width - text_width(text, size, "display")) / 2, 39, size,
+             THEMES[theme]["text"], "display")
+    svg.raw('<path d="M356 57H404" fill="none" stroke="%s" stroke-width="2"/>' % BLUE)
+    return svg.render()
+
+
 def heading(name, theme):
     size = 22
-    svg = Svg(text_width(name, size) + 2, 36, name)
-    svg.text(name, 0, 22, size, THEMES[theme]["text"], upper=True)
+    text = name.upper()
+    svg = Svg(text_width(text, size, "display") + 2, 36, name)
+    svg.text(text, 0, 22, size, THEMES[theme]["text"], "display")
     svg.raw('<path d="M1 33H25" fill="none" stroke="%s" stroke-width="2"/>' % BLUE)
     return svg.render()
 
@@ -97,35 +117,64 @@ def label(name, theme):
     return svg.render()
 
 
-def fetch_languages():
-    req = urllib.request.Request(LANGS_URL, headers={"User-Agent": "profile-languages"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        if resp.status != 200:
-            raise RuntimeError("stats service answered %d" % resp.status)
-        body = resp.read(1_000_000).decode("utf-8", "replace")
-    found = re.findall(r'data-testid="lang-name"[^>]*>\s*([^<]+?)\s*</text>', body)
-    langs = []
-    for item in found:
-        m = re.fullmatch(r"(.+?)\s+(\d{1,3}(?:\.\d+)?)%", html.unescape(item).strip())
-        if not m:
-            continue
-        name, share = m.group(1), float(m.group(2))
-        if len(name) > 24 or not all(ch == " " or ch in FONT["glyphs"] for ch in name):
-            continue
-        if not 0 < share <= 100:
-            continue
-        langs.append((name, share))
-    if not 2 <= len(langs) <= 20:
-        raise RuntimeError("expected 2 to 20 languages from the stats service, got %d" % len(langs))
-    return langs
+def api_get(path, token):
+    req = urllib.request.Request(API + path, headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": "Bearer " + token,
+        "User-Agent": "profile-languages",
+        "X-GitHub-Api-Version": "2022-11-28",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read(5_000_000))
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError("GitHub API answered %d" % exc.code) from None
+
+
+def owned_repos(token):
+    repos = []
+    page = 1
+    while True:
+        query = urllib.parse.urlencode({
+            "affiliation": "owner", "visibility": "all", "per_page": 100, "page": page,
+        })
+        batch = api_get("/user/repos?" + query, token)
+        repos.extend(batch)
+        if len(batch) < 100:
+            return repos
+        page += 1
+
+
+def fetch_languages(token):
+    totals = {}
+    counts = {}
+    repos = [r for r in owned_repos(token) if not r["fork"]]
+    if not repos:
+        raise RuntimeError("the token sees no repositories of its own")
+    for repo in repos:
+        sizes = api_get("/repos/%s/languages" % repo["full_name"], token)
+        ranked = sorted(sizes.items(), key=lambda kv: kv[1], reverse=True)[:LANGS_PER_REPO]
+        for name, size in ranked:
+            totals[name] = totals.get(name, 0) + size
+            counts[name] = counts.get(name, 0) + 1
+    scores = {
+        name: totals[name] ** SIZE_WEIGHT * counts[name] ** COUNT_WEIGHT
+        for name in totals
+    }
+    top = [n for n in sorted(scores, key=scores.get, reverse=True) if n.strip().lower() not in HIDE]
+    top = top[:LANGS_COUNT]
+    if len(top) < 2:
+        raise RuntimeError("expected at least 2 languages, got %d" % len(top))
+    total = sum(scores[n] for n in top)
+    return [(n, 100 * scores[n] / total) for n in top], len(repos)
 
 
 def language_column(rows, top, name_w, theme):
     size = 14
     row_h = 24
-    bar_max = 168
+    bar_max = 160
     bar_h = 6
-    width = name_w + bar_max + 80
+    width = name_w + bar_max + 8 + text_width("00.0%", size) + 24
     height = row_h * (len(rows) - 1) + 18
     svg = Svg(width, height, ", ".join("%s %.1f%%" % (n, s) for n, s in rows))
     colors = THEMES[theme]
@@ -145,28 +194,40 @@ def language_column(rows, top, name_w, theme):
 
 
 def main():
+    token = os.environ.get("LANGS_TOKEN", "").strip()
+    if not token:
+        print("languages: LANGS_TOKEN is not set. Store a fine-grained token with read-only "
+              "Metadata on all repositories as the LANGS_TOKEN repository secret.", file=sys.stderr)
+        return 1
+    try:
+        langs, repo_count = fetch_languages(token)
+    except Exception as exc:
+        print("languages: %s" % exc, file=sys.stderr)
+        return 1
     outputs = {}
     for theme in THEMES:
+        outputs["tagline-%s.svg" % theme] = tagline(theme)
         for name in HEADINGS:
             outputs["head-%s-%s.svg" % (slug(name), theme)] = heading(name, theme)
         for name in LABELS:
             outputs["label-%s-%s.svg" % (slug(name), theme)] = label(name, theme)
-    try:
-        langs = fetch_languages()
-    except Exception as exc:
-        print("languages: %s" % exc, file=sys.stderr)
-        return 1
     top = max(s for _, s in langs)
     split = (len(langs) + 1) // 2
-    name_w = max(132, max(text_width(n, 14) for n, _ in langs) + 13)
-    for theme in THEMES:
-        outputs["langs-1-%s.svg" % theme] = language_column(langs[:split], top, name_w, theme)
-        outputs["langs-2-%s.svg" % theme] = language_column(langs[split:], top, name_w, theme)
+    name_w = max(132, max(text_width(n, 14) for n, _ in langs) + 14)
+    try:
+        for theme in THEMES:
+            outputs["langs-1-%s.svg" % theme] = language_column(langs[:split], top, name_w, theme)
+            outputs["langs-2-%s.svg" % theme] = language_column(langs[split:], top, name_w, theme)
+    except ValueError as exc:
+        print("languages: %s" % exc, file=sys.stderr)
+        return 1
     IMG.mkdir(exist_ok=True)
     for fname, content in outputs.items():
         tmp = IMG / (fname + ".tmp")
         tmp.write_text(content, encoding="utf-8", newline="\n")
         os.replace(tmp, IMG / fname)
+    print("languages: %d repositories, %s" % (
+        repo_count, ", ".join("%s %.1f" % (n, s) for n, s in langs)))
     return 0
 
 

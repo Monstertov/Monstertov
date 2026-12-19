@@ -53,9 +53,6 @@ System administrator by day. The night shift is unsupervised. I take things apar
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="img/label-languages-dark.svg" /><img src="img/label-languages-light.svg" height="22" alt="languages" /></picture></p>
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="img/langs-1-dark.svg" /><img src="img/langs-1-light.svg" alt="Top languages, part 1" /></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/langs-2-dark.svg" /><img src="img/langs-2-light.svg" alt="Top languages, part 2" /></picture></p>
-
 <p align="left">
   <a href="https://isocpp.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/C%2B%2B-00599C?logo=cpp&amp;logoColor=white" alt="C++" /></a>
   <a href="https://www.rust-lang.org/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Rust-000000?logo=rust&amp;logoColor=white" alt="Rust" /></a>
@@ -89,6 +86,11 @@ System administrator by day. The night shift is unsupervised. I take things apar
   <a href="https://www.raspberrypi.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/Raspberry%20Pi-C51A4A?logo=raspberrypi&amp;logoColor=white" alt="Raspberry Pi" /></a>
   <a href="https://www.hpe.com/" target="_blank"><img src="https://custom-icon-badges.demolab.com/badge/HPE-00B388?logo=hp&amp;logoColor=white" alt="HPE" /></a>
 </p>
+
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="img/head-usage-dark.svg" /><img src="img/head-usage-light.svg" height="36" alt="usage" /></picture></h3>
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="img/langs-1-dark.svg" /><img src="img/langs-1-light.svg" alt="Top languages, part 1" /></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="img/langs-2-dark.svg" /><img src="img/langs-2-light.svg" alt="Top languages, part 2" /></picture></p>
 
 <p align="center">
   <a href="https://tov.monster/">tov.monster</a> / <a href="https://ko-fi.com/monstertov">Ko-fi</a>
