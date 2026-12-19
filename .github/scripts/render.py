@@ -160,6 +160,9 @@ def fetch_languages(token):
     repos = [r for r in owned_repos(token) if not r["fork"]]
     if not repos:
         raise RuntimeError("the token sees no repositories of its own")
+    if not any(r["private"] for r in repos):
+        raise RuntimeError("the token sees public repositories only, set its repository access "
+                           "to all repositories")
     for repo in repos:
         sizes = api_get("/repos/%s/languages" % repo["full_name"], token)
         ranked = sorted(sizes.items(), key=lambda kv: kv[1], reverse=True)[:LANGS_PER_REPO]
@@ -175,7 +178,7 @@ def fetch_languages(token):
     if len(top) < 2:
         raise RuntimeError("expected at least 2 languages, got %d" % len(top))
     total = sum(scores[n] for n in top)
-    return [(n, 100 * scores[n] / total) for n in top], len(repos)
+    return [(n, 100 * scores[n] / total) for n in top]
 
 
 def language_column(rows, top, name_w, theme):
@@ -209,7 +212,7 @@ def main():
               "Metadata on all repositories as the LANGS_TOKEN repository secret.", file=sys.stderr)
         return 1
     try:
-        langs, repo_count = fetch_languages(token)
+        langs = fetch_languages(token)
     except Exception as exc:
         print("languages: %s" % exc, file=sys.stderr)
         return 1
@@ -235,8 +238,8 @@ def main():
         tmp = IMG / (fname + ".tmp")
         tmp.write_text(content, encoding="utf-8", newline="\n")
         os.replace(tmp, IMG / fname)
-    print("languages: %d repositories, %s" % (
-        repo_count, ", ".join("%s %.1f" % (n, s) for n, s in langs)))
+    # this log is public: no repository names or counts
+    print("languages: %s" % ", ".join("%s %.1f" % (n, s) for n, s in langs))
     return 0
 
 
