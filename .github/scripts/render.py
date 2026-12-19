@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Monstertov - https://tov.monster/
 import json
+import math
 import os
 import re
 import sys
@@ -21,6 +22,8 @@ HIDE = {"cython"}
 
 FONT = json.loads((HERE / "iosevka.json").read_text(encoding="utf-8"))
 BLUE = "#0071bc"
+# small text stays real text: outlined glyphs get no hinting and look blurry below about 20px
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 THEMES = {
     "dark": {"text": "#cfe6ff", "muted": "#7d96ae"},
     "light": {"text": "#162838", "muted": "#5a7189"},
@@ -38,7 +41,7 @@ def advance(name):
     return cut(name)["advance"] / FONT["unitsPerEm"]
 
 
-def text_width(s, size, font="text"):
+def text_width(s, size, font="display"):
     return len(s) * advance(font) * size
 
 
@@ -50,7 +53,13 @@ class Svg:
         self.used = {}
         self.body = []
 
-    def text(self, s, x, baseline, size, fill, font="text"):
+    def plain(self, s, x, baseline, size, fill):
+        self.body.append(
+            '<text x="%d" y="%d" font-family="%s" font-size="%d" fill="%s">%s</text>'
+            % (x, baseline, SANS, size, fill, escape(s))
+        )
+
+    def text(self, s, x, baseline, size, fill, font="display"):
         glyphs = cut(font)["glyphs"]
         step = cut(font)["advance"]
         prefix = font[0]
@@ -73,10 +82,10 @@ class Svg:
         self.body.append(element)
 
     def render(self):
-        defs = "".join('<path id="%s" d="%s"/>' % (gid, d) for gid, d in sorted(self.used.items()))
+        defs = "<defs>%s</defs>\n" % "".join('<path id="%s" d="%s"/>' % (gid, d) for gid, d in sorted(self.used.items())) if self.used else ""
         return (
             '<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s" viewBox="0 0 %s %s" '
-            'role="img" aria-labelledby="title">\n<title id="title">%s</title>\n<defs>%s</defs>\n%s\n</svg>\n'
+            'role="img" aria-labelledby="title">\n<title id="title">%s</title>\n%s%s\n</svg>\n'
             % (num(self.width), num(self.height), num(self.width), num(self.height),
                escape(self.title), defs, "\n".join(self.body))
         )
@@ -104,7 +113,7 @@ def tagline(theme):
 def heading(name, theme):
     size = 22
     text = name.upper()
-    svg = Svg(text_width(text, size, "display") + 2, 36, name)
+    svg = Svg(math.ceil(text_width(text, size, "display")) + 2, 36, name)
     svg.text(text, 0, 22, size, THEMES[theme]["text"], "display")
     svg.raw('<path d="M1 33H25" fill="none" stroke="%s" stroke-width="2"/>' % BLUE)
     return svg.render()
@@ -112,8 +121,8 @@ def heading(name, theme):
 
 def label(name, theme):
     size = 15
-    svg = Svg(text_width(name, size) + 2, 22, name)
-    svg.text(name, 0, 15, size, THEMES[theme]["muted"])
+    svg = Svg(len(name) * 10, 22, name)
+    svg.plain(name, 0, 16, size, THEMES[theme]["muted"])
     return svg.render()
 
 
@@ -174,22 +183,22 @@ def language_column(rows, top, name_w, theme):
     row_h = 24
     bar_max = 160
     bar_h = 6
-    width = name_w + bar_max + 8 + text_width("00.0%", size) + 24
+    width = name_w + bar_max + 8 + 72
     height = row_h * (len(rows) - 1) + 18
     svg = Svg(width, height, ", ".join("%s %.1f%%" % (n, s) for n, s in rows))
     colors = THEMES[theme]
     for i, (name, share) in enumerate(rows):
         base = i * row_h + 14
-        svg.text(name, 0, base, size, colors["text"])
-        w = max(bar_h / 2, bar_max * share / top)
-        y = base - 5 - bar_h / 2
-        r = bar_h / 2
+        svg.plain(name, 0, base, size, colors["text"])
+        r = bar_h // 2
+        w = max(r, round(bar_max * share / top))
+        y = base - 5 - r
         svg.raw(
             '<path d="M%s %sH%sA%s %s 0 0 1 %s %sH%sZ" fill="%s"/>'
             % (num(name_w), num(y), num(name_w + w - r), num(r), num(r),
                num(name_w + w - r), num(y + bar_h), num(name_w), BLUE)
         )
-        svg.text("%.1f%%" % share, name_w + w + 8, base, size, colors["muted"])
+        svg.plain("%.1f%%" % share, name_w + w + 8, base, size, colors["muted"])
     return svg.render()
 
 
@@ -213,7 +222,7 @@ def main():
             outputs["label-%s-%s.svg" % (slug(name), theme)] = label(name, theme)
     top = max(s for _, s in langs)
     split = (len(langs) + 1) // 2
-    name_w = max(132, max(text_width(n, 14) for n, _ in langs) + 14)
+    name_w = max(140, max(len(n) for n, _ in langs) * 8)
     try:
         for theme in THEMES:
             outputs["langs-1-%s.svg" % theme] = language_column(langs[:split], top, name_w, theme)
