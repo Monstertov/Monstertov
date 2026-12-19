@@ -11,7 +11,7 @@
 
 System administrator by day. The night shift is unsupervised. I take things apart to see how they work. Sometimes I find something that should not be there.
 
-**First language:** Visual Basic. It broke my computer and my parents' computer. Still my favorite.  
+**First language:** Visual Basic. It broke my computer and my parents computer. Still my favorite.  
 **Off the clock:** spaceflight, geopolitics, gaming and computer science.
 
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="img/head-inspect-dark.svg" /><img src="img/head-inspect-light.svg" height="36" alt="inspect" /></picture></h3>
